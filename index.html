@@ -3,484 +3,510 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>みえる！小数の計算じっけん室</title>
-    <!-- Tailwind CSS -->
+    <title>小数の計算のひみつを発見しよう！</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts (Zen Maru Gothic) -->
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Zen Maru Gothic', sans-serif;
-            background-color: #f1f5f9;
-            user-select: none;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background-color: #f4f9ff;
         }
-        .nav-btn.active {
-            background-color: #1e40af;
-            color: #ffffff;
-            border-color: #1e3a8a;
-            box-shadow: 0 6px 16px rgba(30, 64, 175, 0.4);
-            transform: translateY(-2px);
+        .tab-active {
+            background-color: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.4);
         }
-        .num-btn {
-            transition: all 0.1s ease;
+        .tab-inactive {
+            background-color: #e2e8f0;
+            color: #475569;
         }
-        .num-btn:active {
-            transform: scale(0.9);
+        .tab-inactive:hover {
+            background-color: #cbd5e1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid #e2e8f0;
+        }
+        .animate-bounce-short {
+            animation: bounce 0.6s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+        .rotate-box {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
     </style>
 </head>
-<body class="text-slate-900 min-h-screen flex flex-col justify-between">
+<body class="min-h-screen pb-12 text-slate-800">
 
-    <!-- Header -->
-    <header class="bg-blue-700 text-white p-4 shadow-lg border-b-4 border-blue-900">
-        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <h1 class="text-xl sm:text-3xl font-black tracking-wider flex items-center gap-3">
-                <i class="fa-solid fa-flask text-yellow-300 text-2xl sm:text-4xl"></i>
-                小数の じっけん室
-            </h1>
-            <span class="text-sm sm:text-base font-bold bg-blue-900 text-yellow-300 px-4 py-1.5 rounded-full border-2 border-blue-400">
-                小学5年生むけ
-            </span>
+    <!-- ヘッダー -->
+    <header class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white p-4 sm:p-6 shadow-lg mb-6">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-blue-600 p-3 rounded-2xl text-2xl font-black shadow-inner">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                    <span class="bg-yellow-300 text-yellow-900 text-xs font-bold px-2 py-0.5 rounded-full">小学5年生向け</span>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-wide">小数の計算のひみつ</h1>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/30">
+                ✨ 「なぜ？」がわかると算数が楽しくなる！
+            </div>
         </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="max-w-4xl mx-auto w-full p-3 sm:p-6 flex-grow space-y-5">
-        
-        <!-- Tab Navigation Buttons -->
-        <nav class="grid grid-cols-3 gap-2 sm:gap-4">
-            <button onclick="switchTab('mul')" id="btn-mul" class="nav-btn active py-3 sm:py-4 px-2 rounded-2xl border-4 border-slate-300 font-black text-sm sm:text-xl bg-white text-slate-800 text-center transition">
-                ① かけ算<br><span class="text-xs sm:text-base font-bold text-slate-600">ひっくりかえす</span>
+    <!-- メインコンテンツ -->
+    <main class="max-w-4xl mx-auto px-4">
+
+        <!-- タブ切り替えボタン -->
+        <nav class="flex flex-wrap gap-2 sm:gap-4 mb-6 justify-center">
+            <button id="tab1-btn" onclick="switchTab('multiplication')" class="tab-btn tab-active px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-xmark text-lg"></i>
+                1. 掛け算のひみつ (入れ替え)
             </button>
-            <button onclick="switchTab('div')" id="btn-div" class="nav-btn py-3 sm:py-4 px-2 rounded-2xl border-4 border-slate-300 font-black text-sm sm:text-xl bg-white text-slate-800 text-center transition">
-                ② わり算<br><span class="text-xs sm:text-base font-bold text-slate-600">コップで分ける</span>
+            <button id="tab2-btn" onclick="switchTab('division')" class="tab-btn tab-inactive px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-divide text-lg"></i>
+                2. 割り算のひみつ (なぜ10倍？)
             </button>
-            <button onclick="switchTab('rule')" id="btn-rule" class="nav-btn py-3 sm:py-4 px-2 rounded-2xl border-4 border-slate-300 font-black text-sm sm:text-xl bg-white text-slate-800 text-center transition">
-                ③ なぜ10倍？<br><span class="text-xs sm:text-base font-bold text-slate-600">理由をたしかめる</span>
+            <button id="tab3-btn" onclick="switchTab('quiz')" class="tab-btn tab-inactive px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-gamepad text-lg"></i>
+                3. ひみつクイズ！
             </button>
         </nav>
 
-        <!-- ========================================== -->
-        <!-- TAB 1: かけ算 (Dynamic Multiplication) -->
-        <!-- ========================================== -->
-        <section id="tab-mul" class="tab-content block space-y-5">
-            <div class="bg-white rounded-3xl p-4 sm:p-8 border-4 border-slate-300 shadow-md text-center space-y-6">
+        <!-- SECTION 1: 掛け算のひみつ -->
+        <section id="multiplication-section" class="space-y-6">
+            <!-- 疑問の提示カード -->
+            <div class="glass-card rounded-3xl p-6 shadow-md border-l-8 border-l-blue-500">
+                <h2 class="text-lg sm:text-xl font-bold text-blue-700 flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-circle-question text-yellow-500 text-2xl"></i>
+                    悩み：『1 × 0.1』と『0.1 × 1』、なんで順番を入れ替えても同じなの？
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    「1 × 0.1」は「1の 0.1倍（1を10等分した1つ分）」＝ <strong class="text-blue-600 bg-blue-50 px-1 rounded">0.1</strong><br>
+                    「0.1 × 1」は「0.1の 1倍（0.1が1個分）」＝ <strong class="text-blue-600 bg-blue-50 px-1 rounded">0.1</strong><br>
+                    どちらも答えは同じ <strong>0.1</strong> です。形（面積）で考えてみると、理由が一目でわかります！
+                </h2>
+            </div>
+
+            <!-- インタラクティブな図解：長方形回転モデル -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200 text-center">
+                <h3 class="font-bold text-slate-700 text-lg mb-4">💡 面積（面積図）で確かめよう！</h3>
                 
-                <div class="bg-blue-100 border-2 border-blue-300 text-blue-950 font-black text-lg sm:text-2xl py-3 px-6 rounded-2xl inline-block shadow-sm">
-                    たて と 横 をいれかえてみよう！
-                </div>
+                <p class="text-sm text-slate-600 mb-6">
+                    「たて × よこ」の長方形の面積で見てみましょう。<br>
+                    長方形を <strong>クルッと90度まわす</strong> と…？
+                </p>
 
-                <!-- Control Panel -->
-                <div class="bg-slate-100 p-4 sm:p-6 rounded-3xl border-3 border-slate-300 space-y-5">
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-                        
-                        <!-- Number A -->
-                        <div class="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl border-3 border-blue-400 shadow-sm">
-                            <span class="text-blue-800 font-black text-lg sm:text-2xl">たて:</span>
-                            <button onclick="changeMulNum('A', -0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">-</button>
-                            <span id="mul-val-a" class="w-20 text-center text-3xl sm:text-4xl font-black text-blue-900">1.0</span>
-                            <button onclick="changeMulNum('A', 0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">+</button>
-                        </div>
-
-                        <span class="text-4xl font-black text-slate-500">×</span>
-
-                        <!-- Number B -->
-                        <div class="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl border-3 border-amber-400 shadow-sm">
-                            <span class="text-amber-800 font-black text-lg sm:text-2xl">横:</span>
-                            <button onclick="changeMulNum('B', -0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">-</button>
-                            <span id="mul-val-b" class="w-20 text-center text-3xl sm:text-4xl font-black text-amber-900">0.1</span>
-                            <button onclick="changeMulNum('B', 0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">+</button>
-                        </div>
-
-                    </div>
-
-                    <!-- Giant Formula Display -->
-                    <div class="bg-amber-100 border-4 border-amber-400 py-4 px-6 rounded-2xl inline-block shadow-inner">
-                        <span class="text-base sm:text-xl font-bold text-slate-700 block mb-1">計算式と広さ（答え）</span>
-                        <div class="text-3xl sm:text-5xl font-black text-slate-900 tracking-wider">
-                            <span id="mul-formula-text" class="text-blue-900">1.0 × 0.1</span>
-                            <span class="text-slate-600 mx-2">＝</span>
-                            <span id="mul-result-text" class="text-emerald-700 underline decoration-emerald-500 decoration-4">0.1</span>
+                <!-- 図の表示エリア -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8 my-6 min-h-[220px]">
+                    <!-- 式A -->
+                    <div class="flex flex-col items-center">
+                        <div class="text-lg font-black text-blue-600 mb-2">1 × 0.1</div>
+                        <div class="text-xs text-slate-500 mb-2">たて: 1m × よこ: 0.1m</div>
+                        <div class="relative w-12 h-40 bg-blue-100 border-2 border-blue-500 rounded-lg flex items-center justify-center font-bold text-blue-700 shadow-sm">
+                            <div class="absolute -left-8 top-1/2 -translate-y-1/2 text-xs text-slate-500">たて 1</div>
+                            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-slate-500">よこ 0.1</div>
+                            0.1
                         </div>
                     </div>
+
+                    <!-- 回転ボタン -->
+                    <div class="flex flex-col items-center justify-center">
+                        <button id="rotate-btn" onclick="toggleRotate()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-5 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all transform active:scale-95 flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right text-lg"></i>
+                            <span>長方形をまわす！</span>
+                        </button>
+                        <span class="text-xs text-slate-400 mt-2">向きを変えるだけ！</span>
+                    </div>
+
+                    <!-- 式B -->
+                    <div class="flex flex-col items-center">
+                        <div class="text-lg font-black text-purple-600 mb-2">0.1 × 1</div>
+                        <div class="text-xs text-slate-500 mb-2">たて: 0.1m × よこ: 1m</div>
+                        <div id="rotating-rectangle" class="rotate-box relative w-40 h-12 bg-purple-100 border-2 border-purple-500 rounded-lg flex items-center justify-center font-bold text-purple-700 shadow-sm">
+                            <div class="absolute -left-10 top-1/2 -translate-y-1/2 text-xs text-slate-500">たて 0.1</div>
+                            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-slate-500">よこ 1</div>
+                            0.1
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Visualization Box -->
-                <div class="relative w-full max-w-sm sm:max-w-md h-72 mx-auto bg-slate-50 border-4 border-slate-300 rounded-3xl p-3 flex items-center justify-center shadow-inner">
-                    <svg id="mul-svg" class="w-full h-full" viewBox="0 0 240 240">
-                        <!-- Canvas SVG content -->
-                    </svg>
+                <!-- 説明文 -->
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-left text-sm text-amber-900 leading-relaxed mt-4">
+                    <p class="font-bold mb-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> ポイント！</p>
+                    長方形は、横に寝かせても縦に立てても<strong>「広さ（面積）」はまったく変わりません</strong>。<br>
+                    だから、かけ算は前後を入れ替えても（「たて×よこ」でも「よこ×たて」でも）絶対に同じ答えになるんだね！
                 </div>
+            </div>
 
-                <!-- Big Action Swap Button -->
-                <div>
-                    <button onclick="toggleMulSwap()" id="btn-mul-swap" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg sm:text-2xl px-8 py-4 rounded-2xl shadow-xl transition transform active:scale-95 inline-flex items-center gap-3 border-b-4 border-emerald-900">
-                        <i class="fa-solid fa-rotate text-2xl sm:text-3xl"></i>
-                        <span id="swap-btn-label">「たて」と「横」をひっくり返す！</span>
-                    </button>
-                </div>
+            <!-- 自由実験スライダー -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200">
+                <h3 class="font-bold text-slate-700 text-lg mb-3">🧪 ほかの数でも試してみよう！</h3>
+                <p class="text-sm text-slate-500 mb-4">スライダーを動かして、どんな数でも「あわせた広さ」が同じか確かめよう。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4 bg-slate-50 p-4 rounded-2xl">
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 block mb-1">数 A : <span id="val-a-disp" class="text-blue-600 text-base">2</span></label>
+                            <input type="range" id="slider-a" min="0.1" max="3" step="0.1" value="2" oninput="updateMultiplicationExperiment()" class="w-full accent-blue-500">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 block mb-1">数 B : <span id="val-b-disp" class="text-purple-600 text-base">0.4</span></label>
+                            <input type="range" id="slider-b" min="0.1" max="3" step="0.1" value="0.4" oninput="updateMultiplicationExperiment()" class="w-full accent-purple-500">
+                        </div>
+                    </div>
 
-                <!-- Explanation Note -->
-                <div id="mul-explain" class="bg-yellow-50 border-3 border-yellow-400 p-4 rounded-2xl font-black text-base sm:text-xl text-yellow-950 shadow-sm">
-                    形が倒れるだけで、ぬられている「広さ」はまったく同じ！
+                    <div class="text-center space-y-3 bg-blue-50/50 p-4 rounded-2xl border border-blue-100">
+                        <div class="text-base font-bold text-slate-700">
+                            <span class="text-blue-600" id="eq1-str">2 × 0.4</span> = <span class="bg-white px-3 py-1 rounded-xl shadow-sm text-blue-700 font-extrabold" id="eq1-res">0.8</span>
+                        </div>
+                        <div class="text-xs text-slate-400 font-bold">↓↓ 入れ替えても… ↓↓</div>
+                        <div class="text-base font-bold text-slate-700">
+                            <span class="text-purple-600" id="eq2-str">0.4 × 2</span> = <span class="bg-white px-3 py-1 rounded-xl shadow-sm text-purple-700 font-extrabold" id="eq2-res">0.8</span>
+                        </div>
+                        <div class="text-xs text-emerald-600 font-bold bg-emerald-100 py-1 px-3 rounded-full inline-block">
+                            <i class="fa-solid fa-check mr-1"></i> 完全におなじ答え！
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- SECTION 2: 割り算のひみつ -->
+        <section id="division-section" class="space-y-6 hidden">
+            <!-- 疑問の提示カード -->
+            <div class="glass-card rounded-3xl p-6 shadow-md border-l-8 border-l-indigo-500">
+                <h2 class="text-lg sm:text-xl font-bold text-indigo-700 flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-circle-question text-yellow-500 text-2xl"></i>
+                    悩み：『1 ÷ 0.1』と『0.1 ÷ 1』の違いは？ なぜ『÷0.1』で10倍するの？
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    割り算には<strong>2つの考え方</strong>があります！<br>
+                    ① <strong>「分けっこ（等分除）」</strong>：○人で分けたら1人分はいくら？<br>
+                    ② <strong>「いくつ分入る？（包含除）」</strong>：全体の中にその数が何個入っている？<br>
+                    小数の割り算は <strong>「② いくつ分入る？」</strong> で考えるとスッキリ分かります！
+                </p>
+            </div>
 
-        <!-- ========================================== -->
-        <!-- TAB 2: わり算 (Dynamic Division) -->
-        <!-- ========================================== -->
-        <section id="tab-div" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-3xl p-4 sm:p-8 border-4 border-slate-300 shadow-md text-center space-y-6">
-                
-                <div class="bg-blue-100 border-2 border-blue-300 text-blue-950 font-black text-lg sm:text-2xl py-3 px-6 rounded-2xl inline-block shadow-sm">
-                    ジュースをコップに分けると何杯になる？
+            <!-- 1 ÷ 0.1 のビジュアル解説 -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-indigo-600 text-white font-black text-sm px-3 py-1 rounded-xl">ひみつ ①</span>
+                    <h3 class="font-bold text-slate-800 text-lg">『1 ÷ 0.1』＝「1の中に 0.1 が何個入ってる？」</h3>
                 </div>
 
-                <!-- Controls -->
-                <div class="bg-slate-100 p-4 sm:p-6 rounded-3xl border-3 border-slate-300 space-y-5">
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-                        
-                        <!-- Juice Amount (A) -->
-                        <div class="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl border-3 border-blue-400 shadow-sm">
-                            <span class="text-blue-800 font-black text-base sm:text-xl">ジュース:</span>
-                            <button onclick="changeDivNum('A', -0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">-</button>
-                            <span id="div-val-a" class="w-24 text-center text-2xl sm:text-3xl font-black text-blue-900">1.0 L</span>
-                            <button onclick="changeDivNum('A', 0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">+</button>
-                        </div>
+                <p class="text-sm text-slate-600 mb-4">
+                    例えば、<strong>1リットル（1L）のパックジュース</strong>を、<strong>0.1リットル（0.1L）が入る小さなコップ</strong>に分けてみましょう！
+                </p>
 
-                        <span class="text-4xl font-black text-slate-500">÷</span>
-
-                        <!-- Cup Size (B) -->
-                        <div class="flex items-center gap-2 bg-white px-4 py-3 rounded-2xl border-3 border-purple-400 shadow-sm">
-                            <span class="text-purple-800 font-black text-base sm:text-xl">コップ:</span>
-                            <button onclick="changeDivNum('B', -0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">-</button>
-                            <span id="div-val-b" class="w-24 text-center text-2xl sm:text-3xl font-black text-purple-900">0.1 L</span>
-                            <button onclick="changeDivNum('B', 0.1)" class="num-btn w-12 h-12 sm:w-14 sm:h-14 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-2xl sm:text-3xl font-black flex items-center justify-center shadow-md">+</button>
-                        </div>
-
+                <!-- コップアニメーションエリア -->
+                <div class="bg-slate-50 p-6 rounded-2xl text-center space-y-4">
+                    <div class="flex flex-wrap items-center justify-center gap-2 min-h-[100px]" id="juice-cups-container">
+                        <!-- JSで10個のコップを生成 -->
                     </div>
 
-                    <!-- Giant Formula Result -->
-                    <div class="bg-blue-50 border-4 border-blue-400 py-4 px-6 rounded-2xl inline-block shadow-inner">
-                        <span class="text-base sm:text-xl font-bold text-slate-700 block mb-1">式と答え</span>
-                        <div class="text-3xl sm:text-5xl font-black text-slate-900 tracking-wider">
-                            <span id="div-formula-text" class="text-slate-800">1.0 ÷ 0.1</span>
-                            <span class="text-slate-600 mx-2">＝</span>
-                            <span id="div-result-text" class="text-blue-700 underline decoration-blue-500 decoration-4">10</span>
-                            <span class="text-xl sm:text-3xl font-black text-slate-700">杯分</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cup Visual Container -->
-                <div class="bg-slate-100 p-5 rounded-3xl border-3 border-slate-300 min-h-[220px] flex flex-col items-center justify-center space-y-4">
-                    <div id="div-cup-container" class="flex flex-wrap justify-center gap-3 max-w-xl">
-                        <!-- Cups rendered by JS -->
-                    </div>
-
-                    <!-- Pour Button -->
-                    <button onclick="pourDivJuice()" class="bg-blue-600 hover:bg-blue-700 text-white font-black text-lg sm:text-xl px-8 py-3.5 rounded-2xl shadow-lg transition transform active:scale-95 flex items-center gap-3 border-b-4 border-blue-900">
-                        <i class="fa-solid fa-wine-glass text-2xl"></i> ジュースを注いでたしかめる！
+                    <button onclick="fillJuiceCups()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition active:scale-95 text-sm">
+                        <i class="fa-solid fa-wine-glass-drop mr-2"></i>0.1L のコップに注いでいく！
                     </button>
+
+                    <div id="juice-result-msg" class="text-base font-bold text-indigo-900 bg-indigo-50 p-3 rounded-xl border border-indigo-200 transition-all opacity-0">
+                        1L の中に 0.1L は <span class="text-2xl text-indigo-600 font-black">10個</span> はいった！<br>
+                        だから <span class="text-indigo-600">1 ÷ 0.1 ＝ 10</span> になるんだね！
+                    </div>
+                </div>
+            </div>
+
+            <!-- なぜ10倍していいの？（商の不変性） -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-purple-600 text-white font-black text-sm px-3 py-1 rounded-xl">ひみつ ②</span>
+                    <h3 class="font-bold text-slate-800 text-lg">「なぜ両方を10倍して計算していいの？」</h3>
                 </div>
 
-                <!-- Swap Order Button -->
-                <div>
-                    <button onclick="swapDivNumbers()" class="bg-purple-700 hover:bg-purple-800 text-white font-black text-base sm:text-xl px-6 py-3 rounded-2xl shadow-md transition transform active:scale-95 border-b-4 border-purple-950">
-                        🔄 順番をぎゃく（<span id="div-reverse-text" class="text-yellow-300 font-black">0.1 ÷ 1.0</span>）にしてみる
-                    </button>
-                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    「0.1で割る」って計算しにくいですよね。算数にはとっても便利なルールがあります！<br>
+                    <strong class="text-purple-700 bg-purple-50 px-2 py-0.5 rounded">「割られる数」と「割る数」のふたつに、同じ数をかけても答え（商）は変わらない！</strong>
+                </p>
 
+                <!-- てんびん/拡大ビジュアル -->
+                <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-5 rounded-2xl border border-purple-100 space-y-4">
+                    <div class="text-center font-bold text-slate-700 text-sm sm:text-base">
+                        【例】チョコレートの分けっこで考えよう
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-center border border-slate-100">
+                            <div class="text-xs text-slate-400 font-bold mb-1">もとの計算</div>
+                            <div class="text-lg font-black text-slate-800">1 ÷ 0.1</div>
+                            <div class="text-xs text-slate-500 mt-2">1個を 0.1人用(？)に分ける…ちょっと意味がわかりにくい！</div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-center border border-purple-200 relative">
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-purple-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
+                                どちらも10倍！
+                            </div>
+                            <div class="text-xs text-purple-400 font-bold mb-1">10倍した計算</div>
+                            <div class="text-lg font-black text-purple-700">10 ÷ 1 ＝ 10</div>
+                            <div class="text-xs text-slate-500 mt-2">10個を 1人に分けると 1人10個！めっちゃ簡単！</div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="toggleScaleAnimation()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>10倍の変身を見る！
+                        </button>
+                    </div>
+
+                    <!-- 変身アニメーションボックス -->
+                    <div id="magic-box" class="hidden bg-white p-4 rounded-xl border-2 border-dashed border-purple-300 text-center animate-fade-in">
+                        <div class="flex items-center justify-center gap-3 text-lg sm:text-xl font-black">
+                            <span class="text-blue-600">1</span>
+                            <span class="text-xs text-purple-500 bg-purple-100 px-2 py-0.5 rounded-full">×10</span>
+                            <span>→</span>
+                            <span class="text-blue-700 font-extrabold">10</span>
+                        </div>
+                        <div class="text-xs font-bold text-slate-400 my-1">÷</div>
+                        <div class="flex items-center justify-center gap-3 text-lg sm:text-xl font-black">
+                            <span class="text-pink-600">0.1</span>
+                            <span class="text-xs text-purple-500 bg-purple-100 px-2 py-0.5 rounded-full">×10</span>
+                            <span>→</span>
+                            <span class="text-pink-700 font-extrabold">1</span>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-purple-900 border-t pt-2 border-slate-100">
+                            1 ÷ 0.1 と 10 ÷ 1 は、答えがまったく同じ <span class="text-xl text-purple-600 font-black">10</span> になる！
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 0.1 ÷ 1 の説明 -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="bg-emerald-600 text-white font-black text-sm px-3 py-1 rounded-xl">比較</span>
+                    <h3 class="font-bold text-slate-800 text-lg">ちなみに『0.1 ÷ 1』はどういうこと？</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    『0.1 ÷ 1』は、<strong>「0.1kgのケーキを 1人で分けたら、1人分は何kg？」</strong>ということ。<br>
+                    1人で分ける（そのまま独り占め！）ので、答えは <strong>0.1</strong> ですね。<br>
+                    割る数が整数（1）なので、10倍しなくてもそのまま計算できるケースです！
+                </p>
             </div>
         </section>
 
+        <!-- SECTION 3: クイズコーナー -->
+        <section id="quiz-section" class="space-y-6 hidden">
+            <div class="glass-card rounded-3xl p-6 shadow-md border-l-8 border-l-amber-500 text-center">
+                <h2 class="text-xl font-bold text-amber-800 mb-2">
+                    <i class="fa-solid fa-trophy text-yellow-500 mr-2"></i>ひみつ理解度クイズ！
+                </h2>
+                <p class="text-sm text-slate-600">
+                    学んだ「ひみつ」を使って、クイズに挑戦してみよう！
+                </p>
+            </div>
 
-        <!-- ========================================== -->
-        <!-- TAB 3: なぜ10倍？ (Dynamic Rule Lab) -->
-        <!-- ========================================== -->
-        <section id="tab-rule" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-3xl p-4 sm:p-8 border-4 border-slate-300 shadow-md text-center space-y-6">
-                
-                <div class="bg-emerald-100 border-2 border-emerald-300 text-emerald-950 font-black text-lg sm:text-2xl py-3 px-6 rounded-2xl inline-block shadow-sm">
-                    なぜ「両方を10倍」して計算していいの？
-                </div>
-
-                <!-- Preset Choice -->
-                <div class="bg-slate-100 p-4 rounded-2xl border-3 border-slate-300 space-y-3">
-                    <p class="text-base sm:text-xl font-black text-slate-700">ためしたい計算を選んでね：</p>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <button onclick="setRuleExample(1, 0.1)" class="rule-preset-btn bg-white border-3 border-slate-400 hover:border-emerald-600 font-black text-lg sm:text-2xl px-5 py-2.5 rounded-2xl shadow-sm transition active:scale-95">1 ÷ 0.1</button>
-                        <button onclick="setRuleExample(1.2, 0.3)" class="rule-preset-btn bg-white border-3 border-slate-400 hover:border-emerald-600 font-black text-lg sm:text-2xl px-5 py-2.5 rounded-2xl shadow-sm transition active:scale-95">1.2 ÷ 0.3</button>
-                        <button onclick="setRuleExample(2, 0.5)" class="rule-preset-btn bg-white border-3 border-slate-400 hover:border-emerald-600 font-black text-lg sm:text-2xl px-5 py-2.5 rounded-2xl shadow-sm transition active:scale-95">2 ÷ 0.5</button>
-                    </div>
-                </div>
-
-                <!-- Comparison Display Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-                    
-                    <!-- Original Card -->
-                    <div class="bg-slate-50 border-4 border-slate-300 p-5 rounded-3xl space-y-3 shadow-sm">
-                        <div class="font-black text-sm sm:text-base text-slate-600 bg-slate-200 py-1 px-3 rounded-lg inline-block">【そのまま計算】</div>
-                        <div class="font-black text-3xl sm:text-4xl text-slate-900" id="rule-orig-formula">1 ÷ 0.1</div>
-                        <div class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed">
-                            ・ジュース：<span id="rule-orig-a" class="font-black text-blue-700 text-xl">1</span> L<br>
-                            ・コップ：<span id="rule-orig-b" class="font-black text-purple-700 text-xl">0.1</span> L
-                        </div>
-                        <div class="bg-blue-100 border-2 border-blue-300 font-black text-blue-950 p-3 rounded-2xl text-center text-lg sm:text-xl">
-                            必要なコップ ＝ <span id="rule-orig-ans" class="text-3xl sm:text-4xl text-blue-800 mx-1">10</span> 杯
-                        </div>
-                    </div>
-
-                    <!-- x10 Magnified Card -->
-                    <div class="bg-amber-50 border-4 border-amber-400 p-5 rounded-3xl space-y-3 shadow-sm">
-                        <div class="font-black text-sm sm:text-base text-amber-800 bg-amber-200 py-1 px-3 rounded-lg inline-block">【両方を 10倍 に巨大化！】</div>
-                        <div class="font-black text-3xl sm:text-4xl text-amber-950" id="rule-x10-formula">10 ÷ 1</div>
-                        <div class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed">
-                            ・ジュース：<span id="rule-x10-a" class="font-black text-amber-800 text-xl">10</span> L（10倍）<br>
-                            ・バケツ：<span id="rule-x10-b" class="font-black text-amber-800 text-xl">1</span> L（10倍）
-                        </div>
-                        <div class="bg-amber-200 border-2 border-amber-400 font-black text-amber-950 p-3 rounded-2xl text-center text-lg sm:text-xl">
-                            必要なバケツ ＝ <span id="rule-x10-ans" class="text-3xl sm:text-4xl text-red-600 mx-1">10</span> 杯
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Final Rule Takeaway -->
-                <div class="bg-emerald-100 border-4 border-emerald-400 p-4 sm:p-6 rounded-3xl text-emerald-950 font-black text-lg sm:text-2xl leading-relaxed shadow-sm">
-                    ✨ 量も入れ物も<span class="text-red-600 underline">セットで10倍</span>にすれば、<br>
-                    必要な数（答え）は <span id="rule-summary-ans" class="text-3xl sm:text-4xl text-red-600">10</span> のまま変わらない！
-                </div>
-
+            <div id="quiz-container" class="bg-white rounded-3xl p-6 shadow-md border border-slate-200">
+                <!-- JSで動的にクイズを出題 -->
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="text-center py-4 text-sm font-bold text-slate-500">
-        みえる！小数の計算じっけん室
-    </footer>
-
     <script>
-        // --- Rounding Helper ---
-        function r(num) {
-            return Math.round(num * 10) / 10;
-        }
+        // タブ切り替え制御
+        function switchTab(tabName) {
+            const tabs = ['multiplication', 'division', 'quiz'];
+            tabs.forEach(t => {
+                document.getElementById(`${t}-section`).classList.add('hidden');
+                document.getElementById(`${t}-btn`).classList.remove('tab-active');
+                document.getElementById(`${t}-btn`).classList.add('tab-inactive');
+            });
 
-        // --- Tab Switcher ---
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`${tabName}-section`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`${tabName}-btn`);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
 
-            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-            document.getElementById(`btn-${tabId}`).classList.add('active');
-        }
-
-        // ==========================================
-        // TAB 1: DYNAMIC MULTIPLICATION LOGIC
-        // ==========================================
-        let mulA = 1.0;
-        let mulB = 0.1;
-        let isMulSwapped = false;
-
-        function changeMulNum(target, delta) {
-            if (target === 'A') {
-                mulA = Math.max(0.1, Math.min(3.0, r(mulA + delta)));
-            } else {
-                mulB = Math.max(0.1, Math.min(3.0, r(mulB + delta)));
+            if (tabName === 'quiz') {
+                loadQuiz(0);
             }
-            renderMulTab();
         }
 
-        function toggleMulSwap() {
-            isMulSwapped = !isMulSwapped;
-            renderMulTab();
-        }
-
-        function renderMulTab() {
-            document.getElementById('mul-val-a').innerText = mulA.toFixed(1);
-            document.getElementById('mul-val-b').innerText = mulB.toFixed(1);
-
-            const displayA = isMulSwapped ? mulB : mulA;
-            const displayB = isMulSwapped ? mulA : mulB;
-            const ans = r(mulA * mulB);
-
-            document.getElementById('mul-formula-text').innerText = `${displayA.toFixed(1)} × ${displayB.toFixed(1)}`;
-            document.getElementById('mul-result-text').innerText = ans;
-
-            const btnLabel = isMulSwapped ? 
-                `元（${mulA.toFixed(1)} × ${mulB.toFixed(1)}）に もどす` : 
-                `「たて」と「横」をひっくり返す！（${mulB.toFixed(1)} × ${mulA.toFixed(1)}）`;
-            document.getElementById('swap-btn-label').innerText = btnLabel;
-
-            // Render Large SVG Box
-            const svg = document.getElementById('mul-svg');
-            svg.innerHTML = '';
-
-            const maxVal = 3.2;
-            const scale = 190 / maxVal;
-
-            const widthPx = displayB * scale;
-            const heightPx = displayA * scale;
-            const startX = (240 - widthPx) / 2;
-            const startY = (240 - heightPx) / 2;
-
-            // Background Outer Frame
-            const bgRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-            bgRect.setAttribute("x", "10");
-            bgRect.setAttribute("y", "10");
-            bgRect.setAttribute("width", "220");
-            bgRect.setAttribute("height", "220");
-            bgRect.setAttribute("fill", "#f8fafc");
-            bgRect.setAttribute("stroke", "#cbd5e1");
-            bgRect.setAttribute("stroke-width", "3");
-            bgRect.setAttribute("rx", "16");
-            svg.appendChild(bgRect);
-
-            // Active Shape Rect
-            const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-            rect.setAttribute("x", startX);
-            rect.setAttribute("y", startY);
-            rect.setAttribute("width", widthPx);
-            rect.setAttribute("height", heightPx);
-            rect.setAttribute("fill", isMulSwapped ? "#10b981" : "#2563eb");
-            rect.setAttribute("fill-opacity", "0.85");
-            rect.setAttribute("stroke", isMulSwapped ? "#047857" : "#1d4ed8");
-            rect.setAttribute("stroke-width", "4");
-            rect.setAttribute("rx", "8");
-            rect.style.transition = "all 0.4s ease";
-            svg.appendChild(rect);
-
-            // Large Text Label inside SVG
-            const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            text.setAttribute("x", "120");
-            text.setAttribute("y", "125");
-            text.setAttribute("text-anchor", "middle");
-            text.setAttribute("fill", "#ffffff");
-            text.setAttribute("font-weight", "900");
-            text.setAttribute("font-size", "22");
-            text.setAttribute("stroke", "#000000");
-            text.setAttribute("stroke-width", "1");
-            text.textContent = `広さ ＝ ${ans}`;
-            svg.appendChild(text);
-
-            // Explanation Text Update
-            document.getElementById('mul-explain').innerText = isMulSwapped ?
-                `「${displayA.toFixed(1)} × ${displayB.toFixed(1)}」に向きを変えても、色の広さ（${ans}）は全く同じ！` :
-                `「たて ${displayA.toFixed(1)}」×「横 ${displayB.toFixed(1)}」の広さは ${ans} です。`;
-        }
-
-
-        // ==========================================
-        // TAB 2: DYNAMIC DIVISION LOGIC
-        // ==========================================
-        let divA = 1.0;
-        let divB = 0.1;
-
-        function changeDivNum(target, delta) {
-            if (target === 'A') {
-                divA = Math.max(0.1, Math.min(3.0, r(divA + delta)));
+        // --- 掛け算セクション用 ---
+        let isRotated = false;
+        function toggleRotate() {
+            const rect = document.getElementById('rotating-rectangle');
+            isRotated = !isRotated;
+            if (isRotated) {
+                rect.style.transform = 'rotate(-90deg) scale(1.1)';
             } else {
-                divB = Math.max(0.1, Math.min(2.0, r(divB + delta)));
+                rect.style.transform = 'rotate(0deg) scale(1)';
             }
-            renderDivTab();
         }
 
-        function swapDivNumbers() {
-            const temp = divA;
-            divA = divB;
-            divB = temp;
-            renderDivTab();
+        function updateMultiplicationExperiment() {
+            const valA = parseFloat(document.getElementById('slider-a').value).toFixed(1);
+            const valB = parseFloat(document.getElementById('slider-b').value).toFixed(1);
+
+            document.getElementById('val-a-disp').innerText = valA;
+            document.getElementById('val-b-disp').innerText = valB;
+
+            const res = (valA * valB).toFixed(2).replace(/\.?0+$/, ''); // 不要な末尾ゼロ消去
+
+            document.getElementById('eq1-str').innerText = `${valA} × ${valB}`;
+            document.getElementById('eq1-res').innerText = res;
+
+            document.getElementById('eq2-str').innerText = `${valB} × ${valA}`;
+            document.getElementById('eq2-res').innerText = res;
         }
 
-        function renderDivTab() {
-            document.getElementById('div-val-a').innerText = `${divA.toFixed(1)} L`;
-            document.getElementById('div-val-b').innerText = `${divB.toFixed(1)} L`;
-
-            const cupsCount = r(divA / divB);
-            document.getElementById('div-formula-text').innerText = `${divA.toFixed(1)} ÷ ${divB.toFixed(1)}`;
-            document.getElementById('div-result-text').innerText = cupsCount;
-            document.getElementById('div-reverse-text').innerText = `${divB.toFixed(1)} ÷ ${divA.toFixed(1)}`;
-
-            renderDivCups(divA, divB, cupsCount);
-        }
-
-        function renderDivCups(total, cupSize, count) {
-            const container = document.getElementById('div-cup-container');
+        // --- 割り算セクション用 ---
+        function initJuiceCups() {
+            const container = document.getElementById('juice-cups-container');
             container.innerHTML = '';
-
-            const displayCount = Math.min(20, Math.ceil(count));
-
-            for (let i = 0; i < displayCount; i++) {
+            for (let i = 0; i < 10; i++) {
                 const cup = document.createElement('div');
-                cup.className = 'w-16 h-20 border-4 border-blue-600 bg-slate-200 rounded-b-2xl flex items-end justify-center text-sm font-black text-slate-900 pb-1 overflow-hidden relative shadow-md';
-                
-                const fill = document.createElement('div');
-                fill.id = `div-cup-fill-${i}`;
-                fill.className = 'absolute bottom-0 w-full bg-blue-500 h-0 transition-all duration-300';
-                
-                const label = document.createElement('span');
-                label.className = 'relative z-10 text-xs sm:text-sm font-black text-slate-900 bg-white/90 px-1.5 py-0.5 rounded-md border border-slate-300';
-                label.innerText = `${cupSize.toFixed(1)}L`;
-
-                cup.appendChild(fill);
-                cup.appendChild(label);
+                cup.className = 'cup-item opacity-30 transition-all duration-300 transform scale-95 w-12 h-16 bg-blue-200 border-2 border-blue-400 rounded-b-xl flex flex-col justify-end items-center p-1 relative';
+                cup.innerHTML = `
+                    <div class="water-fill w-full bg-blue-500 rounded-b-md transition-all duration-500 h-0"></div>
+                    <span class="absolute top-1 text-[10px] font-bold text-blue-800">0.1L</span>
+                `;
                 container.appendChild(cup);
             }
         }
 
-        function pourDivJuice() {
-            const count = Math.min(20, Math.ceil(r(divA / divB)));
-            for (let i = 0; i < count; i++) {
+        function fillJuiceCups() {
+            const cups = document.querySelectorAll('.cup-item');
+            const msg = document.getElementById('juice-result-msg');
+            
+            cups.forEach((cup, idx) => {
                 setTimeout(() => {
-                    const fill = document.getElementById(`div-cup-fill-${i}`);
-                    if (fill) fill.style.height = '100%';
-                }, i * 100);
+                    cup.classList.remove('opacity-30', 'scale-95');
+                    cup.classList.add('opacity-100', 'scale-100', 'shadow-md');
+                    const fill = cup.querySelector('.water-fill');
+                    fill.style.height = '80%';
+                }, idx * 120);
+            });
+
+            setTimeout(() => {
+                msg.classList.remove('opacity-0');
+                msg.classList.add('opacity-100');
+            }, 10 * 120 + 200);
+        }
+
+        function toggleScaleAnimation() {
+            const box = document.getElementById('magic-box');
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
             }
         }
 
+        // --- クイズセクション用データ＆論理 ---
+        const quizData = [
+            {
+                question: "「0.3 × 4」と「4 × 0.3」の答えの関係として、正しいものはどれ？",
+                options: [
+                    "順番を入れ替えても、答えはどちらも 1.2 で同じになる",
+                    "「0.3 × 4」のほうが大きくなる",
+                    "「4 × 0.3」のほうが大きくなる"
+                ],
+                correct: 0,
+                explanation: "正解！かけ算は順番を入れ替えても答えは変わりません（面積図を回したのと同じだよ！）。"
+            },
+            {
+                question: "「2 ÷ 0.2」を簡単に計算するために、両方を10倍するとどんな式になる？",
+                options: [
+                    "20 ÷ 0.2",
+                    "20 ÷ 2",
+                    "2 ÷ 2"
+                ],
+                correct: 1,
+                explanation: "正解！「割られる数(2)」も「割る数(0.2)」も両方10倍するので「20 ÷ 2」になります。答えはどちらも 10 です！"
+            },
+            {
+                question: "「3 ÷ 0.1」の答えはいくらになるでしょう？",
+                options: [
+                    "0.3",
+                    "3",
+                    "30"
+                ],
+                correct: 2,
+                explanation: "正解！「3の中に 0.1 が何個入っているか？」を考えると、1の中に10個入るので、3の中には30個入ります！(30 ÷ 1 ＝ 30)"
+            }
+        ];
 
-        // ==========================================
-        // TAB 3: WHY MULTIPLY BY 10 LOGIC
-        // ==========================================
-        let ruleA = 1.0;
-        let ruleB = 0.1;
+        let currentQuizIndex = 0;
 
-        function setRuleExample(a, b) {
-            ruleA = a;
-            ruleB = b;
-            renderRuleTab();
+        function loadQuiz(index) {
+            currentQuizIndex = index;
+            const q = quizData[index];
+            const container = document.getElementById('quiz-container');
+
+            let optionsHtml = '';
+            q.options.forEach((opt, idx) => {
+                optionsHtml += `
+                    <button onclick="checkAnswer(${idx})" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50 font-bold text-slate-700 transition-all mb-3 flex items-center justify-between group">
+                        <span>${idx + 1}. ${opt}</span>
+                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-amber-500"></i>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-black text-amber-600 bg-amber-100 px-3 py-1 rounded-full">第 ${index + 1} 問 / 全 ${quizData.length} 問</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-6">${q.question}</h3>
+                <div id="options-block">${optionsHtml}</div>
+                <div id="quiz-feedback" class="hidden mt-4 p-4 rounded-2xl"></div>
+            `;
         }
 
-        function renderRuleTab() {
-            const ans = r(ruleA / ruleB);
-            const x10A = r(ruleA * 10);
-            const x10B = r(ruleB * 10);
+        function checkAnswer(selectedIdx) {
+            const q = quizData[currentQuizIndex];
+            const feedback = document.getElementById('quiz-feedback');
+            const optionsBlock = document.getElementById('options-block');
 
-            document.getElementById('rule-orig-formula').innerText = `${ruleA} ÷ ${ruleB}`;
-            document.getElementById('rule-orig-a').innerText = ruleA;
-            document.getElementById('rule-orig-b').innerText = ruleB;
-            document.getElementById('rule-orig-ans').innerText = ans;
+            // ボタンを無効化
+            const buttons = optionsBlock.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
 
-            document.getElementById('rule-x10-formula').innerText = `${x10A} ÷ ${x10B}`;
-            document.getElementById('rule-x10-a').innerText = x10A;
-            document.getElementById('rule-x10-b').innerText = x10B;
-            document.getElementById('rule-x10-ans').innerText = ans;
-
-            document.getElementById('rule-summary-ans').innerText = ans;
+            if (selectedIdx === q.correct) {
+                feedback.className = "mt-4 p-4 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold block";
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 text-lg text-emerald-700 mb-1">
+                        <i class="fa-solid fa-circle-check text-2xl"></i> 大正解！
+                    </div>
+                    <p class="text-sm font-normal">${q.explanation}</p>
+                    ${currentQuizIndex < quizData.length - 1 
+                        ? `<button onclick="loadQuiz(${currentQuizIndex + 1})" class="mt-4 bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-sm hover:bg-emerald-700">次の問題へ <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+                        : `<div class="mt-4 text-center text-amber-600 font-black">🎉 全問クリア！小数の計算マスターです！</div>`
+                    }
+                `;
+            } else {
+                feedback.className = "mt-4 p-4 rounded-2xl bg-rose-100 border border-rose-300 text-rose-900 font-bold block";
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 text-lg text-rose-700 mb-1">
+                        <i class="fa-solid fa-circle-xmark text-2xl"></i> おしい！
+                    </div>
+                    <p class="text-sm font-normal">もう一回考えてみてね！</p>
+                    <button onclick="loadQuiz(${currentQuizIndex})" class="mt-3 bg-rose-600 text-white font-bold px-4 py-2 rounded-xl text-sm hover:bg-rose-700">もう一度チャレンジ</button>
+                `;
+            }
         }
 
-
-        // --- Initialize App ---
+        // 初期化
         window.onload = function() {
-            renderMulTab();
-            renderDivTab();
-            renderRuleTab();
+            initJuiceCups();
+            updateMultiplicationExperiment();
         };
     </script>
 </body>
